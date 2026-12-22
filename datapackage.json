@@ -134,7 +134,7 @@
           {
             "name": "population_growth",
             "type": "integer",
-            "description": "Growth of the population during the year, including corrections that are neither births, deaths nor migration. Leaves out the census corrections of 1920 (61,000 fewer) and 1930 (17,000 fewer). Rounded to the nearest thousand."
+            "description": "Growth of the population during the year, including corrections that are neither births, deaths nor migration. Includes the census corrections in 1909, 1920 and 1930, although CBS's note says those of 1920 and 1930 are left out. Rounded to the nearest thousand."
           },
           {
             "name": "birth_rate",

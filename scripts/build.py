@@ -115,7 +115,7 @@ def main():
         if y < last:
             assert abs(v("births") - v("deaths") - v("natural_increase")) <= 1000, y
             assert abs(v("immigration") - v("emigration") - v("net_migration")) <= 1000, y
-            if y >= 1931:  # before that the 1 January figures were adjusted to later censuses and the growth column was not
+            if y >= 1931:  # before that the growth column takes census corrections in one year and the 1 January figures seem to spread them
                 assert abs(d[("population", y + 1)] - v("population") - v("population_growth")) <= 1000, y
 
     exact = {}
