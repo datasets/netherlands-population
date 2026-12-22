@@ -1,0 +1,740 @@
+{
+  "name": "netherlands-population",
+  "title": "Netherlands Population, Births, Deaths and Migration since 1900",
+  "description": "Deaths have outnumbered births in the Netherlands every year since 2022, for the first time in more than 120 years, yet the population has passed 18 million. Population, births, deaths, immigration and emigration for every year since 1900.",
+  "keywords": [
+    "netherlands population",
+    "population of the netherlands by year",
+    "dutch population",
+    "netherlands births and deaths",
+    "netherlands birth rate",
+    "netherlands immigration",
+    "netherlands emigration",
+    "dutch fertility rate",
+    "netherlands life expectancy",
+    "netherlands population by age"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0: credit Statistics Netherlands (CBS)",
+      "path": "https://www.cbs.nl/en-gb/about-us/website/copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Netherlands (CBS), Population, households and population dynamics from 1899 (table 85524NED, open data API)",
+      "path": "https://datasets.cbs.nl/odata/v1/CBS/85524NED"
+    },
+    {
+      "title": "Statistics Netherlands (CBS), Births: key figures (table 85722NED, open data API)",
+      "path": "https://datasets.cbs.nl/odata/v1/CBS/85722NED"
+    },
+    {
+      "title": "Statistics Netherlands (CBS), Deaths: key figures (table 37979ned, open data API)",
+      "path": "https://datasets.cbs.nl/odata/v1/CBS/37979ned"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "resources": {
+        "population": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "population-by-age": {
+          "key": [
+            "year",
+            "age_group"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "births-deaths-exact": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "population",
+      "path": "data/population.csv",
+      "title": "Netherlands population, births, deaths and migration by year since 1900",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People living in the Netherlands on 1 January. Rounded to the nearest thousand."
+          },
+          {
+            "name": "men",
+            "type": "integer",
+            "description": "Men and boys on 1 January. Rounded to the nearest thousand."
+          },
+          {
+            "name": "women",
+            "type": "integer",
+            "description": "Women and girls on 1 January. Rounded to the nearest thousand."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the year. Before 1925, children alive when the birth was registered. Rounded to the nearest thousand."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the year. For 1940 to 1945, leaves out about 104,000 deported Jews and 39,000 other people who died abroad; they are in emigration. Before 1925, leaves out babies who died before their birth was registered. Rounded to the nearest thousand."
+          },
+          {
+            "name": "natural_increase",
+            "type": "integer",
+            "description": "Births minus deaths; negative when more people died than were born. Rounded to the nearest thousand."
+          },
+          {
+            "name": "immigration",
+            "type": "integer",
+            "description": "People who moved to the Netherlands and registered with a municipality during the year. Rounded to the nearest thousand."
+          },
+          {
+            "name": "emigration",
+            "type": "integer",
+            "description": "People who left the Netherlands during the year, including the net number taken off the population registers because they had left without saying so (separately recorded from 1977). For 1940 to 1945, includes about 143,000 people who were deported or left during the war and died abroad. Rounded to the nearest thousand."
+          },
+          {
+            "name": "emigration_reported",
+            "type": "integer",
+            "description": "Emigration that people reported to their municipality, without the register corrections. Rounded to the nearest hundred."
+          },
+          {
+            "name": "net_migration",
+            "type": "integer",
+            "description": "Immigration minus emigration, including register corrections. Rounded to the nearest thousand."
+          },
+          {
+            "name": "population_growth",
+            "type": "integer",
+            "description": "Growth of the population during the year, including corrections that are neither births, deaths nor migration. Leaves out the census corrections of 1920 (61,000 fewer) and 1930 (17,000 fewer). Rounded to the nearest thousand."
+          },
+          {
+            "name": "birth_rate",
+            "type": "number",
+            "description": "Live births per 1,000 people (average population of the year)."
+          },
+          {
+            "name": "death_rate",
+            "type": "number",
+            "description": "Deaths per 1,000 people (average population of the year)."
+          },
+          {
+            "name": "fertility_rate",
+            "type": "number",
+            "description": "Average number of children a woman would have at that year's birth rates by age. Estimated before 1936; small change of method in 1950."
+          },
+          {
+            "name": "life_expectancy_men",
+            "type": "number",
+            "description": "Life expectancy at birth for men, in years (from 1950)."
+          },
+          {
+            "name": "life_expectancy_women",
+            "type": "number",
+            "description": "Life expectancy at birth for women, in years (from 1950)."
+          },
+          {
+            "name": "infant_mortality_rate",
+            "type": "number",
+            "description": "Deaths before the first birthday per 1,000 live births."
+          }
+        ]
+      }
+    },
+    {
+      "name": "population-by-age",
+      "path": "data/population-by-age.csv",
+      "title": "Netherlands population by age group since 1900",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "age_group"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "age_group",
+            "type": "string",
+            "description": "Age in years on 1 January.",
+            "constraints": {
+              "enum": [
+                "0-19",
+                "20-44",
+                "45-64",
+                "65-79",
+                "80 and over"
+              ]
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People in the age group on 1 January. Rounded to the nearest thousand."
+          }
+        ]
+      }
+    },
+    {
+      "name": "births-deaths-exact",
+      "path": "data/births-deaths-exact.csv",
+      "title": "Netherlands births and deaths since 1950, exact counts",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the year, exact count."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the year, exact count."
+          },
+          {
+            "name": "natural_increase",
+            "type": "integer",
+            "description": "Births minus deaths. Calculated by DataHub."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "births-deaths",
+      "title": "In 2022 deaths passed births in the Netherlands for the first time since at least 1900",
+      "description": "Births and deaths in the Netherlands each year. The 1940 to 1945 deaths leave out about 143,000 people who died abroad, most of them deported Jews.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "fold": [
+                  "births",
+                  "deaths"
+                ],
+                "as": [
+                  "measure",
+                  "n"
+                ]
+              },
+              {
+                "calculate": "datum.measure == 'births' ? 'Births' : 'Deaths'",
+                "as": "series"
+              },
+              {
+                "filter": "isValid(datum.n) && datum.n !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.n) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Thousand people a year"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    300
+                  ]
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Births",
+                    "Deaths"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "series",
+                  "title": "Series"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Thousand people",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1946"
+              },
+              {
+                "calculate": "toNumber(datum.births) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1946: 284,000 births"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1945"
+              },
+              {
+                "calculate": "toNumber(datum.deaths) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": -4,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "1945: 141,000 deaths"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1918"
+              },
+              {
+                "calculate": "toNumber(datum.deaths) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "1918: 115,000 deaths"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.deaths) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": -52,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "2022: deaths pass births"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "population",
+      "title": "The Netherlands has grown from 5 million people in 1900 to 18 million",
+      "description": "People living in the Netherlands on 1 January each year.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "calculate": "toNumber(datum.population) / 1000000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million people, 1 January"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    20
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Million people",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1900"
+              },
+              {
+                "calculate": "toNumber(datum.population) / 1000000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": 16,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1900: 5.1 million"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1950"
+              },
+              {
+                "calculate": "toNumber(datum.population) / 1000000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1950: 10 million"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2026"
+              },
+              {
+                "calculate": "toNumber(datum.population) / 1000000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": -14,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "2026: 18.1 million"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1900,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
